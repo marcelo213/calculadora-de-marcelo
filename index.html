@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Calculadora de Marcelo: calculadora web estándar y científica con historial persistente, soporte de teclado y modo claro/oscuro."
+  />
+  <title>Calculadora de Marcelo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">M</span>
+        <div>
+          <h1 class="brand-title">Calculadora de Marcelo</h1>
+          <p class="brand-subtitle">Modo normal y científico con historial y atajos de teclado</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Cambiar entre modo claro y oscuro"
+          title="Cambiar tema"
+        >
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀️</span>
+          <span class="icon-btn-label" id="theme-label">Modo claro</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Panel izquierdo: Carrusel Banner (3 fotos cada 4s) -->
+      <aside class="banner-card" aria-label="Banner visual interactivo">
+        <figure class="banner-media">
+          <div class="banner-slides" id="banner-slides">
+            <img
+              src="assets/banner-math.jpg"
+              alt="Hoja cuadriculada con fórmulas matemáticas"
+              class="banner-image banner-slide is-active"
+              data-caption="Fórmulas matemáticas y cálculos precisos al instante."
+            />
+            <img
+              src="assets/banner-physics.jpg"
+              alt="Pizarra oscura con fórmulas de física y ciencia"
+              class="banner-image banner-slide"
+              data-caption="Modo científico listo para física, trigonometría y potencias."
+            />
+            <img
+              src="assets/banner-chalkboard.jpg"
+              alt="Pizarra verde con ecuaciones y gráficas matemáticas"
+              class="banner-image banner-slide"
+              data-caption="Tu historial se guarda automáticamente en el navegador."
+            />
+          </div>
+
+          <figcaption class="banner-caption">
+            <span class="banner-tag">Calculadora de Marcelo</span>
+            <p class="banner-text" id="banner-caption-text">
+              Fórmulas matemáticas y cálculos precisos al instante.
+            </p>
+            <div class="banner-dots" id="banner-dots" role="tablist" aria-label="Cambiar imagen del banner">
+              <button
+                type="button"
+                class="banner-dot is-active"
+                data-slide="0"
+                role="tab"
+                aria-selected="true"
+                aria-label="Ver imagen 1 de 3"
+              ></button>
+              <button
+                type="button"
+                class="banner-dot"
+                data-slide="1"
+                role="tab"
+                aria-selected="false"
+                aria-label="Ver imagen 2 de 3"
+              ></button>
+              <button
+                type="button"
+                class="banner-dot"
+                data-slide="2"
+                role="tab"
+                aria-selected="false"
+                aria-label="Ver imagen 3 de 3"
+              ></button>
+            </div>
+          </figcaption>
+        </figure>
+      </aside>
+
+      <!-- Panel central: Calculadora -->
+      <section class="calculator-card" id="calculator-card" aria-label="Calculadora">
+        <div class="mode-switch" role="tablist" aria-label="Elegir modo de calculadora">
+          <button
+            type="button"
+            id="mode-standard-btn"
+            class="mode-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-mode="standard"
+          >
+            Modo Normal
+          </button>
+          <button
+            type="button"
+            id="mode-scientific-btn"
+            class="mode-btn"
+            role="tab"
+            aria-selected="false"
+            data-mode="scientific"
+          >
+            Modo Científica
+          </button>
+        </div>
+
+        <div class="display" role="region" aria-label="Pantalla de resultados">
+          <div class="display-top">
+            <span id="expression-display" class="display-expression" aria-live="off"></span>
+            <button
+              type="button"
+              id="copy-btn"
+              class="copy-btn"
+              aria-label="Copiar resultado al portapapeles"
+              title="Copiar resultado"
+            >
+              Copiar
+            </button>
+          </div>
+          <output
+            id="result-display"
+            class="display-result"
+            aria-live="polite"
+            aria-atomic="true"
+          >0</output>
+        </div>
+
+        <!-- Panel ordenado de funciones científicas (visible en Modo Científica) -->
+        <div
+          id="scientific-panel"
+          class="scientific-panel is-hidden"
+          role="region"
+          aria-label="Panel de funciones científicas"
+        >
+          <div class="sci-panel-header">
+            <span class="sci-panel-label">Funciones científicas</span>
+            <div class="angle-switch" role="group" aria-label="Unidad angular">
+              <button
+                type="button"
+                class="angle-option is-active"
+                data-angle="DEG"
+                aria-pressed="true"
+              >
+                DEG
+              </button>
+              <button
+                type="button"
+                class="angle-option"
+                data-angle="RAD"
+                aria-pressed="false"
+              >
+                RAD
+              </button>
+            </div>
+          </div>
+
+          <div class="scientific-keypad" role="group" aria-label="Botones científicos">
+            <!-- Fila 1: Trigonometría y Pi -->
+            <button type="button" class="key key-sci key-sci-trig" data-action="scientific" data-value="sin">sin</button>
+            <button type="button" class="key key-sci key-sci-trig" data-action="scientific" data-value="cos">cos</button>
+            <button type="button" class="key key-sci key-sci-trig" data-action="scientific" data-value="tan">tan</button>
+            <button type="button" class="key key-sci key-sci-const" data-action="constant" data-value="pi" aria-label="Pi">π</button>
+
+            <!-- Fila 2: Potencias y raíces -->
+            <button type="button" class="key key-sci" data-action="scientific" data-value="square" aria-label="Al cuadrado">x²</button>
+            <button type="button" class="key key-sci key-operator-sci" data-action="operator" data-value="^" data-key="^" aria-label="Potencia">xʸ</button>
+            <button type="button" class="key key-sci" data-action="scientific" data-value="sqrt" aria-label="Raíz cuadrada">√x</button>
+            <button type="button" class="key key-sci" data-action="scientific" data-value="reciprocal" aria-label="Inverso">1/x</button>
+
+            <!-- Fila 3: Logaritmos, factorial y Euler -->
+            <button type="button" class="key key-sci" data-action="scientific" data-value="log">log</button>
+            <button type="button" class="key key-sci" data-action="scientific" data-value="ln">ln</button>
+            <button type="button" class="key key-sci" data-action="scientific" data-value="factorial" aria-label="Factorial">n!</button>
+            <button type="button" class="key key-sci key-sci-const" data-action="constant" data-value="e" aria-label="Número de Euler">e</button>
+          </div>
+        </div>
+
+        <div class="keypad" role="group" aria-label="Teclado de la calculadora">
+          <!-- Fila 1 -->
+          <button type="button" class="key key-utility" data-action="clear" data-key="Escape">
+            AC
+          </button>
+          <button
+            type="button"
+            class="key key-utility"
+            data-action="backspace"
+            data-key="Backspace"
+            aria-label="Borrar último dígito"
+          >
+            ⌫
+          </button>
+          <button type="button" class="key key-utility" data-action="percent" data-key="%">
+            %
+          </button>
+          <button
+            type="button"
+            class="key key-operator"
+            data-action="operator"
+            data-value="/"
+            data-key="/"
+            aria-label="Dividir"
+          >
+            ÷
+          </button>
+
+          <!-- Fila 2 -->
+          <button type="button" class="key" data-action="digit" data-value="7" data-key="7">7</button>
+          <button type="button" class="key" data-action="digit" data-value="8" data-key="8">8</button>
+          <button type="button" class="key" data-action="digit" data-value="9" data-key="9">9</button>
+          <button
+            type="button"
+            class="key key-operator"
+            data-action="operator"
+            data-value="*"
+            data-key="*"
+            aria-label="Multiplicar"
+          >
+            ×
+          </button>
+
+          <!-- Fila 3 -->
+          <button type="button" class="key" data-action="digit" data-value="4" data-key="4">4</button>
+          <button type="button" class="key" data-action="digit" data-value="5" data-key="5">5</button>
+          <button type="button" class="key" data-action="digit" data-value="6" data-key="6">6</button>
+          <button
+            type="button"
+            class="key key-operator"
+            data-action="operator"
+            data-value="-"
+            data-key="-"
+            aria-label="Restar"
+          >
+            −
+          </button>
+
+          <!-- Fila 4 -->
+          <button type="button" class="key" data-action="digit" data-value="1" data-key="1">1</button>
+          <button type="button" class="key" data-action="digit" data-value="2" data-key="2">2</button>
+          <button type="button" class="key" data-action="digit" data-value="3" data-key="3">3</button>
+          <button
+            type="button"
+            class="key key-operator"
+            data-action="operator"
+            data-value="+"
+            data-key="+"
+            aria-label="Sumar"
+          >
+            +
+          </button>
+
+          <!-- Fila 5 -->
+          <button
+            type="button"
+            class="key key-utility"
+            data-action="toggle-sign"
+            aria-label="Cambiar signo"
+          >
+            ±
+          </button>
+          <button type="button" class="key" data-action="digit" data-value="0" data-key="0">0</button>
+          <button type="button" class="key" data-action="decimal" data-key=".">.</button>
+          <button
+            type="button"
+            class="key key-equals"
+            data-action="equals"
+            data-key="Enter"
+            aria-label="Calcular resultado"
+          >
+            =
+          </button>
+        </div>
+
+        <p class="keyboard-hint">
+          Tip: puedes escribir directamente con tu teclado (<kbd>0-9</kbd>, <kbd>+</kbd> <kbd>-</kbd>
+          <kbd>*</kbd> <kbd>/</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>).
+        </p>
+      </section>
+
+      <!-- Panel lateral: Historial persistente -->
+      <aside class="history-card" aria-label="Historial de operaciones">
+        <div class="history-header">
+          <div>
+            <h2 class="history-title">Historial</h2>
+            <p class="history-caption" id="history-count">0 operaciones guardadas</p>
+          </div>
+          <button
+            type="button"
+            id="clear-history-btn"
+            class="text-btn"
+            disabled
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <div id="history-empty" class="history-empty">
+          <p class="history-empty-title">Sin cálculos todavía</p>
+          <p class="history-empty-text">
+            Tus operaciones aparecerán aquí y se guardarán automáticamente en tu navegador.
+            Haz clic en cualquiera para reutilizar el resultado.
+          </p>
+        </div>
+
+        <ul id="history-list" class="history-list" aria-live="polite"></ul>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Calculadora de Marcelo · Proyecto #1 de Portafolio · HTML, CSS y JavaScript Vanilla</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
