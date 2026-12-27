@@ -2,7 +2,7 @@
 
 Calculadora web **estándar y científica** desarrollada con **HTML5, CSS3 y JavaScript Vanilla (ES6+)**, sin dependencias externas ni `eval()`. Diseñada como proyecto de portafolio listo para desplegar en producción.
 
-> **Demo en vivo:** _(Agrega aquí tu URL de Vercel, Netlify o GitHub Pages cuando termines el despliegue)_
+> **Demo en vivo:** https://calculadora-de-marcelo.vercel.app
 
 ## Funcionalidades principales
 
